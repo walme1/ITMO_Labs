@@ -1,5 +1,5 @@
 import java.util.ArrayList;
-
+import java.util.List;
 public class Room {
     private final String name;
     private final ArrayList<Room> neighbours = new ArrayList<Room>();
@@ -18,5 +18,17 @@ public class Room {
             this.neighbours.add(room);
             room.neighbours.add(this);
         }
+    }
+    public List<Room> getNeighbours() {
+        return List.copyOf(neighbours);
+    }
+    public List<Item> getFloorItems() {
+        return List.copyOf(floorItems);
+    }
+    public void addItem(Item item) {
+        this.floorItems.add(item);
+    }
+    public boolean removeItem(Item item) {
+        return this.floorItems.remove(item);
     }
 }
