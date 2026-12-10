@@ -31,4 +31,8 @@ public class Room {
     public boolean removeItem(Item item) {
         return this.floorItems.remove(item);
     }
+    @Override
+    public String toString() {
+        return this.name;
+    }
 }

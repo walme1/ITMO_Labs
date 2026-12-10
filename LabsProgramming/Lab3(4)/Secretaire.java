@@ -25,6 +25,28 @@ public class Secretaire {
         }
         Item item = items.remove(0);
         location.addItem(item);
+        System.out.println("Из секретера падает " + item.getTypeName());
+        }
     }
-}
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if ((obj instanceof Secretaire) == false) {
+            return false;
+        }
+        Secretaire other = (Secretaire) obj;
+        return this.id == other.id;
+    }
+
+    @Override
+    public int hashCode() {
+        return this.id;
+    }
+
+    @Override
+    public String toString() {
+        return "Секретер находится в комнате " + location.getName() + " и содержит предметов " + items.size();
+    }
 }
